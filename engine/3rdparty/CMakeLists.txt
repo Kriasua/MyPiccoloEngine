@@ -70,4 +70,10 @@ if(NOT TARGET Jolt)
             MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
     endif()
 
+    if(MSVC)
+        target_compile_options(Jolt PRIVATE "/W4" "/WX-")
+    else()
+        target_compile_options(Jolt PRIVATE "-Wall" "-Wno-error")
+    endif()
+
 endif()
