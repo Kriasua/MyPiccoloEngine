@@ -96,7 +96,7 @@
 4. **大坑 4：开启 Jolt 物理调试渲染器来“看见”碰撞体**
    - 调试物理最怕“盲人摸象”。你可以用下面命令开启引擎内置的物理线框调试，直接看到场景中墙壁、平台和楼梯的真实碰撞盒位置：
      ```powershell
-     cd games104/homework03-animation-physics
+     # 在仓库根目录执行
      cmake -S . -B build -DENABLE_PHYSICS_DEBUG_RENDERER=ON
      ```
    - （注意：如果开启后 `TestFramework` 也触发类似 Jolt 的 `/WX` 警告，参考 [CMakeLists.txt](../engine/3rdparty/CMakeLists.txt#L61-L78) 给 `TestFramework` 同步加 `/W4 /WX-` 即可。）
