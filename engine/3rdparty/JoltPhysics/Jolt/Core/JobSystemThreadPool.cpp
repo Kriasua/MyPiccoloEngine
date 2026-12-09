@@ -9,6 +9,7 @@
 
 JPH_SUPPRESS_WARNINGS_STD_BEGIN
 #include <algorithm>
+#include <chrono> // needed for std::chrono_literals (100us); newer MSVC STL no longer includes <chrono> via <thread>
 JPH_SUPPRESS_WARNINGS_STD_END
 
 #ifdef JPH_PLATFORM_WINDOWS

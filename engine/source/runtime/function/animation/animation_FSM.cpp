@@ -33,7 +33,6 @@ namespace Pilot
         switch (m_state)
         {
             case States::_idle:
-                /**** [0] ****/
                 break;
             case States::_walk_start:
                 /**** [1] ****/
@@ -80,13 +79,16 @@ namespace Pilot
                 return "idle_walk_run";
             case States::_walk_stop:
                 return "walk_stop";
-            case States::_jump_start_from_walk_run:
+            case States::_jump_start_from_walk_run:  //这里原本什么都没写，很奇怪，我给他补一个
+                return "jump_start";
             case States::_jump_start_from_idle:
                 return "jump_start";
             case States::_jump_loop_from_walk_run:
+                return "jump_loop";
             case States::_jump_loop_from_idle:
                 return "jump_loop";
             case States::_jump_end_from_walk_run:
+                return "jump_stop";
             case States::_jump_end_from_idle:
                 return "jump_stop";
             default:
