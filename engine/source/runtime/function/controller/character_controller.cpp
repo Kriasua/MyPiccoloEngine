@@ -46,6 +46,7 @@ namespace Pilot
         Vector3 vertical_direction   = vertical_displacement.normalisedCopy();
         Vector3 horizontal_direction = horizontal_displacement.normalisedCopy();
 
+        //这不对吧，应该是current_positio + 位移才对
         Vector3 final_position = current_position;
 
         m_is_touch_ground = physics_scene->sweep(
@@ -77,16 +78,39 @@ namespace Pilot
         hits.clear();
 
         // side pass
-        //if (physics_scene->sweep(
-        //    m_rigidbody_shape,
-        //    /**** [0] ****/,
-        //    /**** [1] ****/,
-        //    /**** [2] ****/,
-        //    hits))
-        //{
-        //    final_position += /**** [3] ****/;
-        //}
-        //else
+        if (physics_scene->sweep(m_rigidbody_shape,
+                                 world_transform.getMatrix(),
+                                 horizontal_direction,
+                                 horizontal_displacement.length(),
+                                 hits))
+        {
+            Vector3 hit_normal = hits[0].hit_normal;
+            hit_normal.z       = 0.0f;
+            hit_normal.normalise();
+            
+            Vector3 horizontal_direction_in_hit_normal_direction =
+                (horizontal_direction.dotProduct(hit_normal)) * hit_normal;
+
+            Vector3 slide_direction =
+                horizontal_direction - horizontal_direction_in_hit_normal_direction;
+
+            Vector3 slide_displacement = slide_direction * horizontal_displacement.length();
+            hits.clear();
+            if (physics_scene->sweep(m_rigidbody_shape,
+                world_transform.getMatrix(),
+                slide_direction, slide_displacement.length(),
+                hits))
+            {
+                final_position += hits[0].hit_distance * slide_direction;
+            }
+            else
+            {
+                final_position += slide_displacement;
+            }
+
+            
+        }
+        else
         {
             final_position += horizontal_displacement;
         }
