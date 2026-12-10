@@ -33,33 +33,74 @@ namespace Pilot
         switch (m_state)
         {
             case States::_idle:
+                if (is_jumping)
+                {
+                    m_state = States::_jump_start_from_idle;
+                }
+                else if (!is_jumping && is_moving)
+                {
+                    m_state = States::_walk_start;
+                }
+                else
+                {
+                }
                 break;
             case States::_walk_start:
-                /**** [1] ****/
+                if (is_clip_finish)
+                {
+                    m_state = States::_walk_run;
+                }
                 break;
             case States::_walk_run:
-                /**** [2] ****/
+                if (is_jumping)
+                {
+                    m_state = States::_jump_start_from_walk_run;
+                }
+
+                if (!is_moving)
+                {
+                    m_state = States::_idle;
+                }
+                //由于从walk_run到idle的过度已经有blend1D处理了，所以只需处理跳跃的部分即可
                 break;
             case States::_walk_stop:
-                /**** [3] ****/
+                //没看到有这个节点啊
                 break;
             case States::_jump_start_from_idle:
-                /**** [4] ****/
+                if (is_clip_finish)
+                {
+                    m_state = States::_jump_loop_from_idle;
+                }
                 break;
             case States::_jump_loop_from_idle:
-                /**** [5] ****/
+                if (!is_jumping)
+                {
+                    m_state = States::_jump_end_from_idle;
+                }
                 break;
             case States::_jump_end_from_idle:
-                /**** [6] ****/
+                if (is_clip_finish)
+                {
+                    m_state = States::_idle;
+                }
                 break;
             case States::_jump_start_from_walk_run:
-                /**** [7] ****/
+                if (is_clip_finish)
+                {
+                    m_state = States::_jump_loop_from_walk_run;
+                }
                 break;
             case States::_jump_loop_from_walk_run:
-                /**** [8] ****/
+                if (!is_jumping)
+                {
+                    m_state = States::_jump_end_from_walk_run;
+                }
                 break;
             case States::_jump_end_from_walk_run:
-                /**** [9] ****/
+                if (is_clip_finish)
+                {
+                    m_state = States::_walk_run;
+                }
                 break;
             default:
                 break;
